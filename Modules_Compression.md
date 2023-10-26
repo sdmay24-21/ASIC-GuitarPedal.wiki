@@ -1,3 +1,6 @@
+# Compression Module
+![Failed to load module level diagram](https://github.com/sdmay24-21/ASIC-GuitarPedal/blob/main/docs/images/Compression.drawio.png)
+
 ## Inputs:
 clk - the main clock of the pedal\
 adc_clock - the sample rate clock for the adc (10khz)\
