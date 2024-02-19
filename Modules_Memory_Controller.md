@@ -13,6 +13,22 @@ For a simple delay response, the memory controller is given an impulse given by 
 \
 The value is grabbed from memory and the impulse and multiplied by gain [7:0] and added to the buffer and held on the data_out[15:0] data line. Then it raises a flag for the control to ready the next impulse point and gain. After all the impulses the values will still be held at data_out. Finally at the start of the adc_clock the buffer (and data_out[15:0]) is erased for the next ADC value.
 
+
+
+***
+
+## Off CHIP
+
+The read and write sequences are 32 clock cycles long.
+
+![image](https://github.com/sdmay24-21/ASIC-GuitarPedal/assets/84877315/60ddfb85-8f9e-4e0d-aa35-238c14aabc68)
+
+This means the maximum reads/writes per adc_clock is 62 (20Mhz/(32*10kHz)).
+Without using SRAM on chip to compensate the maximum impulses would be 31.
+
+***
+
+
 ## Inputs:
 * clk - the main clock of the pedal
 * adc_clock - the clock for the adc (10khz) for resetting buffer
